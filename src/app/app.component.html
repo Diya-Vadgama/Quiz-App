@@ -1,0 +1,50 @@
+<div class="container">
+
+<h1>🌸Quiz</h1>
+
+<div class="progress-bar">
+<div class="progress" [style.width.%]="getProgress()"></div>
+</div>
+
+<div *ngIf="!showResult">
+
+<h2>{{questions[currentQuestion]?.question}}</h2>
+
+<div class="options">
+
+<button
+*ngFor="let option of questions[currentQuestion]?.options; let i=index"
+(click)="selectOption(i)"
+[class.selected]="selectedOption === i">
+
+{{option}}
+
+</button>
+
+</div>
+
+<div class="timer">
+⏳ Time Left: {{timer}}s
+</div>
+
+<button class="next-btn" (click)="nextQuestion()" [disabled]="selectedOption===null">
+Next
+</button>
+
+</div>
+
+<div *ngIf="showResult" class="result">
+
+<h2>🎉 Quiz Finished!</h2>
+
+<h3>Your Score</h3>
+
+<h1>{{score}} / {{questions.length}}</h1>
+
+<button (click)="restartQuiz()">Restart Quiz</button>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
